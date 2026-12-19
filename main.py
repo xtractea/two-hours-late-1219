@@ -1,15 +1,17 @@
 import os
 from pathlib import Path
 
-# A morning that collapsed in three beats: alarm, cat, traffic.
+# A morning that fell apart in three beats: alarm, cat, traffic.
 BEATS = {
-    "alarm": "my alarm snoozed itself",
-    "cat": "my cat sat on my keys collecting rent",
-    "traffic": "the bus left without me",
+    "alarm": "my alarm hit snooze on itself",
+    "cat": "my cat sat on my keys demanding rent",
+    "traffic": "the bus departed without me",
 }
 
 def assemble(beats):
-    return f"Sorry boss — {beats['alarm']}, {beats['cat']}, and {beats['traffic']}. Sprinting in!"
+    line = f"Sorry boss — {beats['alarm']}, {beats['cat']}, and {beats['traffic']}. Running in now!"
+    assert "\n" not in line
+    return line
 
 def emit(text):
     out = Path("/output/entry.txt") if Path("/output").is_dir() else Path(os.environ.get("MAKEFUN_OUTPUT_DIR", ".")) / "entry.txt"
